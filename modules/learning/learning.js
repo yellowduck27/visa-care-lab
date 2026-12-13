@@ -14,7 +14,7 @@
     var fits = function (x) { return !x.track || x.track === track; };
     var head = h('div', { class: 'lesson-head' });
     var drawHead = function () {
-      var rec = VCL.quests.record(u.id, lesson.id), p = VCL.quests.percent(u.id, lesson.id);
+      var rec = VCL.quests.done(u.id, lesson.id), p = VCL.quests.percent(u.id, lesson.id);
       head.textContent = '';
       head.appendChild(h('div', { class: 'row between head-title' }, h('div', { class: 'grow' }, h('small', null, t('level', { n: lesson.level })), h('h1', null, tx(lesson.title))), h('b', { class: 'pct' }, p + '%')));
       // 단계 표시: 완료(✓)·현재 단계가 한눈에 보이게. 완료 여부는 VCL.quests 기록 (2026-12-13)
@@ -155,7 +155,7 @@
         var total = VCL.quests.percent(u.id, lesson.id), next = VCL.quests.next(u);
         box.textContent = '';
         box.appendChild(h('div', { class: 'result' }, h('div', { class: 'big-emoji' }, pass ? '🎉' : '💪'), h('h2', null, t('score', { s: score, total: qs.length })), h('p', null, pass ? t('passed') : t('failed')),
-          pass && total < 100 ? h('div', { class: 'chips center' }, STEPS.filter(function (s) { return !VCL.quests.record(u.id, lesson.id)[s]; }).map(function (s) { return h('button', { class: 'pill', onclick: function () { go(s); } }, t(s) + ' →'); })) : null,
+          pass && total < 100 ? h('div', { class: 'chips center' }, STEPS.filter(function (s) { return !VCL.quests.done(u.id, lesson.id)[s]; }).map(function (s) { return h('button', { class: 'pill', onclick: function () { go(s); } }, t(s) + ' →'); })) : null,
           h('div', { class: 'row center' }, h('button', { class: 'btn', onclick: function () { i = 0; score = 0; picks = []; began = Date.now(); ask(); } }, t('retry')),
             h('a', { class: 'btn primary', href: '#/home' }, t('home')),
             pass && total === 100 && next ? h('a', { class: 'btn accent', href: '#/lesson/' + next.id }, t('level', { n: next.level }) + ' →') : null)));

@@ -39,7 +39,7 @@
   var STEPS = ['video', 'info', 'practice', 'quiz'];
   function hero(u, next) {
     if (!next) return h('section', { class: 'hero' }, h('div', { class: 'hero-text' }, h('h1', null, '🏅 ' + t('allDone')), h('a', { class: 'btn primary big', href: '#/learn' }, t('again'))));
-    var rec = VCL.quests.record(u.id, next.id), p = VCL.quests.percent(u.id, next.id);
+    var rec = VCL.quests.done(u.id, next.id), p = VCL.quests.percent(u.id, next.id);
     var step = STEPS.filter(function (s) { return !rec[s]; })[0] || 'video';
     var href = '#/lesson/' + next.id + (p ? '/' + step : '');
     var src = next.video && (next.video[VCL.lang()] || next.video.ko);

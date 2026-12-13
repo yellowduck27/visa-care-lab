@@ -12,9 +12,15 @@
       all[lessonId] = Object.assign(Q.record(userId, lessonId), patch);
       S.save();
     },
+    // 단계는 차례대로만 완료로 인정 (영상 → 정보 → 연습 → 퀴즈). 앞 단계를 건너뛴 기록은 지우지 않고, 앞 단계를 마치면 그때 인정 (2026-12-13)
+    done: function (userId, lessonId) {
+      var r = Q.record(userId, lessonId), ok = true, out = {};
+      Object.keys(VCL.config.weights).forEach(function (k) { ok = ok && !!r[k]; out[k] = ok; });
+      return out;
+    },
     percent: function (userId, lessonId) {
-      var r = Q.record(userId, lessonId), w = VCL.config.weights;
-      return Math.round(Object.keys(w).reduce(function (sum, k) { return sum + (r[k] ? w[k] : 0); }, 0));
+      var d = Q.done(userId, lessonId), w = VCL.config.weights;
+      return Math.round(Object.keys(w).reduce(function (sum, k) { return sum + (d[k] ? w[k] : 0); }, 0));
     },
     lessons: function () { return S.content().lessons.slice().sort(function (a, b) { return a.level - b.level; }); },
     required: function (user) {
