@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISA CARE LAB</title>
+<!-- 글꼴 (2026-12-13, 모두 SIL OFL 무료 글꼴): 영어·베트남어·우즈베크어·몽골어 = Inter, 한국어 = Pretendard, 미얀마어 = Noto Sans Myanmar. 인터넷이 없으면 기본 글꼴로 표시 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-myanmar@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-myanmar@5/700.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip</a>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config/config.js"></script>
+<script src="config/firebase.js"></script>
+<script src="locales/ko.js"></script>
+<script src="locales/en.js"></script>
+<script src="locales/vi.js"></script>
+<script src="locales/uz.js"></script>
+<script src="locales/my.js"></script>
+<script src="locales/mn.js"></script>
+<script src="data/mn.js"></script>
+<script src="data/seed.js"></script>
+<script src="data/lesson1.js"></script>
+<script src="data/lesson2.js"></script>
+<script src="data/lesson3.js"></script>
+<script src="core/store.js"></script>
+<script src="core/i18n.js"></script>
+<script src="core/ui.js"></script>
+<script src="core/app.js"></script>
+<script src="modules/auth/auth.js"></script>
+<script src="modules/quests/quests.js"></script>
+<script src="modules/records/records.js"></script>
+<script src="modules/pet/pet-art.js"></script>
+<script src="modules/pet/pet.js"></script>
+<script src="modules/home/home.js"></script>
+<script src="modules/learning/player.js"></script>
+<script src="modules/learning/learning.js"></script>
+<script src="modules/community/community.js"></script>
+<script src="modules/schedule/schedule.js"></script>
+<script src="modules/tasks/tasks.js"></script>
+<script src="modules/notices/notices.js"></script>
+<script src="modules/depts/depts.js"></script>
+<script src="modules/profile/profile.js"></script>
+<script src="modules/admin/admin.js"></script>
+<script src="modules/cloud/cloud.js"></script>
+<script>VCL.config.cloud ? VCL.cloud.boot() : VCL.start();</script>
+</body>
+</html>

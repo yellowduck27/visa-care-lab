@@ -1,0 +1,103 @@
+rules_version = '2';
+
+// 서버 연결 3단계.이메일 인증을 마친 사용자만 접근. 그 밖의 접근은 모두 거부.
+// 학생: 자기 정보만. 학교 계정 연동 항목은 일회용 코드 문서를 함께 사용 처리할 때만 바뀐다.
+// 교사: admins/{uid} 문서가 있는 계정 (Firebase 콘솔에서만 추가). 개인 할 일(private)은 교사도 볼 수 없다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function isMe(uid) {
+      return verified() && request.auth.uid == uid;
+    }
+    function isTeacher() {
+      return verified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // 게시한 수업·일정·공지·학과는 로그인한 사용자가 읽고, 교사만 쓴다. 초안은 교사만 본다
+    match /content/published {
+      allow read: if verified();
+      allow write: if isTeacher();
+    }
+    match /content/draft {
+      allow read, write: if isTeacher();
+    }
+
+    // 연동 코드: 문서 이름이 '번호-코드' 라서 둘 다 아는 사람만 읽을 수 있다
+    match /links/{linkId} {
+      allow get: if verified();
+      allow list, create, delete: if isTeacher();
+      allow update: if isTeacher()
+        || (verified()
+            && resource.data.usedBy == ''
+            && request.resource.data.usedBy == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy']));
+    }
+
+    match /students/{uid} {
+      function changed() {
+        return request.resource.data.diff(resource.data).affectedKeys();
+      }
+      // 평소 저장: 연동 항목과 성장 캐릭터는 그대로
+      function ordinary() {
+        return !changed().hasAny(['tier', 'dept', 'studentNo', 'examNo', 'linkId', 'created', 'pet']);
+      }
+      // 성장 캐릭터: 연동한 계정만. 받은 날과 동물은 한 번 정하면 바꿀 수 없음
+      function petSave() {
+        return !changed().hasAny(['tier', 'dept', 'studentNo', 'examNo', 'linkId', 'created'])
+          && resource.data.tier != 'general'
+          && ('pet' in resource.data
+              ? request.resource.data.pet.start == resource.data.pet.start && request.resource.data.pet.kind == resource.data.pet.kind
+              : request.resource.data.pet.start >= resource.data.created);
+      }
+      // 학교 계정 연동: 쓰지 않은 코드를 같은 요청에서 사용 처리하고, 코드에 적힌 값만 넣을 수 있음
+      function linking() {
+        let path = /databases/$(database)/documents/links/$(request.resource.data.linkId);
+        let code = getAfter(path).data;
+        return changed().hasOnly(['tier', 'dept', 'studentNo', 'examNo', 'linkId'])
+          && get(path).data.usedBy == ''
+          && code.usedBy == uid
+          && request.resource.data.dept == code.dept
+          && request.resource.data.examNo == code.examNo
+          && request.resource.data.studentNo == code.studentNo
+          && request.resource.data.tier == (code.studentNo == '' ? 'freshman' : 'student')
+          && (resource.data.get('examNo', '') in ['', code.examNo]);
+      }
+
+      allow read: if isMe(uid) || isTeacher();
+      allow delete: if isMe(uid);
+      allow create: if isMe(uid)
+        && request.resource.data.tier == 'general'
+        && request.resource.data.dept == ''
+        && !request.resource.data.keys().hasAny(['studentNo', 'examNo', 'linkId', 'pet']);
+      allow update: if (isMe(uid) && (ordinary() || petSave() || linking()))
+        // 교사는 연동 해제만
+        || (isTeacher()
+            && changed().hasOnly(['tier', 'dept', 'studentNo', 'examNo', 'linkId'])
+            && request.resource.data.tier == 'general');
+
+      match /logs/{logId} {
+        allow read: if isMe(uid) || isTeacher();
+        allow delete: if isMe(uid);
+        allow create: if isMe(uid) && request.resource.data.userId == uid;
+      }
+
+      match /feedback/{feedbackId} {
+        allow read: if isMe(uid) || isTeacher();
+        allow create: if isTeacher() && request.resource.data.userId == uid;
+        allow update: if isMe(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+        allow delete: if isMe(uid) || isTeacher();
+      }
+    }
+
+    match /private/{uid} {
+      allow read, write: if isMe(uid);
+    }
+  }
+}

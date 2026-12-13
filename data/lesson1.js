@@ -1,0 +1,71 @@
+/* Level 1 「학교는 언제, 어디로?」 영상: media/first.mp4 (원본 ../학습영상/1213.mp4, 74초), 자막 media/first.{언어}.vtt = 사용자 제작 ../학습영상/1213/*.vtt (2026-12-13). 장면 8개는 영상 대사에 맞춤(마지막 내레이션은 자막에만).
+   장면(scenes) · 정보(info) · 전화 대본(practice) · 퀴즈(quiz). answer 는 0부터 시작. */
+(function (L) {
+  var VIDEO = 'media/first.mp4', video = {};
+  ['ko', 'en', 'vi', 'uz', 'my', 'mn'].forEach(function (c) { video[c] = { url: VIDEO, vtt: 'media/first.' + c + '.vtt' }; });
+  VCL.seed.lessons.push({
+    id: 'l1', level: 1, required: true, status: 'open', video: video,
+    title: L('학교는 언제, 어디로?', 'When and where is school?', 'Đi học khi nào, ở đâu?', 'Maktabga qachon, qayerga?', 'ကျောင်းကို ဘယ်တော့၊ ဘယ်ကို?'),
+    goals: [
+      L('신입생 OT 일정을 확인할 수 있다', 'Find the orientation date', 'Tìm được lịch định hướng', 'Tanishuv yigʻilishi sanasini topish', 'မိတ်ဆက်ပွဲရက် ရှာနိုင်'),
+      L('개강일을 확인할 수 있다', 'Find the first day of classes', 'Tìm được ngày khai giảng', 'Oʻqish boshlanish kunini topish', 'ကျောင်းဖွင့်ရက် ရှာနိုင်'),
+      L('학과사무실 연락처와 강의실을 찾을 수 있다', 'Find the office contact and classroom', 'Tìm liên hệ khoa và phòng học', 'Ofis raqami va auditoriyani topish', 'ဌာနဖုန်းနှင့် စာသင်ခန်း ရှာနိုင်'),
+      L('첫 수업 요일과 시간 확인 방법을 설명할 수 있다', 'Explain how to check your first class time', 'Biết cách xem giờ học đầu tiên', 'Birinchi dars vaqtini bilish yoʻlini aytish', 'ပထမအတန်းချိန် စစ်နည်း ရှင်းပြနိုင်')
+    ],
+    scenes: [
+      { who: 'Harry', icon: '🎉', text: L('서정대학교에 합격했어! 새 친구들을 만날 생각에 설레.', 'I got into Seojeong University! I can’t wait to meet new friends.', 'Mình đỗ Đại học Seojeong rồi! Háo hức gặp bạn mới quá.', 'Seojeong universitetiga qabul qilindim! Yangi doʻstlarni kutyapman.', 'Seojeong တက္ကသိုလ် ဝင်ခွင့်ရပြီ! သူငယ်ချင်းအသစ်တွေ တွေ့ရမှာ စိတ်လှုပ်ရှားတယ်။') },
+      { who: 'Harry', icon: '📱', text: L('그런데 개강일도, OT도, 강의실도 모르겠어. 어떡하지? 론한테 전화해 봐야겠다.', 'But I don’t know when classes start, when orientation is, or where my classroom is. What should I do? I’ll call Lon.', 'Nhưng mình chưa biết ngày bắt đầu học, ngày định hướng hay phòng học ở đâu. Làm sao đây? Mình gọi cho Lon thử xem.', 'Lekin darslar qachon boshlanishini, tanishtiruv qachon boʻlishini va auditoriya qayerdaligini bilmayman. Nima qilsam ekan? Ronga qoʻngʻiroq qilib koʻray.', 'ဒါပေမဲ့ အတန်းစမယ့်ရက်၊ မိတ်ဆက်ပွဲရက်နဲ့ စာသင်ခန်းနေရာကို မသိဘူး။ ဘာလုပ်ရမလဲ။ ရွန်ကို ဖုန်းဆက်ကြည့်မယ်။') },
+      { who: 'Lon', icon: '👋', text: L('어, 해리! 걱정하지 마. 나도 처음엔 몰랐어. 학교 홈페이지에서 우리 학과 연락처를 찾았어.', 'Hey, Harry! Don’t worry. I didn’t know at first either. I found my department’s contact details on the university website.', 'À, Harry! Đừng lo. Lúc đầu mình cũng không biết. Mình tìm được thông tin liên hệ của khoa trên trang web của trường.', 'Ha, Harry! Xavotir olma. Men ham boshida bilmagan edim. Universitet saytidan oʻz kafedramning aloqa maʼlumotlarini topdim.', 'ဟေး၊ ဟယ်ရီ! စိတ်မပူနဲ့။ ငါလည်း အစက မသိဘူး။ တက္ကသိုလ်ဝက်ဘ်ဆိုက်မှာ ငါ့ဌာနရဲ့ ဆက်သွယ်ရန်အချက်အလက်ကို ရှာတွေ့တယ်။') },
+      { who: 'Lon', icon: '📞', text: L('학과사무실에 전화해서 OT 날짜와 개강일을 확인했어.', 'I called the department office to check orientation and the start date.', 'Mình gọi văn phòng khoa để hỏi ngày định hướng và ngày khai giảng.', 'Boʻlim ofisiga qoʻngʻiroq qilib, yigʻilish va oʻqish sanasini bildim.', 'ဌာနရုံးကို ဖုန်းဆက်ပြီး မိတ်ဆက်ပွဲရက်နဲ့ ကျောင်းဖွင့်ရက် စစ်ခဲ့တယ်။') },
+      { who: 'Lon', icon: '🗓️', text: L('학과나 과정에 따라 수강신청 방법이 다를 수 있어. 꼭 확인해야 해!', 'Course registration can differ by department. Be sure to check!', 'Cách đăng ký môn có thể khác nhau tùy khoa. Nhất định phải hỏi!', 'Fanlarga yozilish boʻlimga qarab farq qiladi. Albatta tekshir!', 'ဘာသာရပ်စာရင်းသွင်းနည်း ဌာနအလိုက် ကွဲနိုင်တယ်။ သေချာစစ်ပါ!') },
+      { who: 'Harry', icon: '🤔', text: L('그럼 첫 수업은 언제야?', 'Then when is the first class?', 'Vậy buổi học đầu tiên là khi nào?', 'Unda birinchi dars qachon?', 'ဒါဆို ပထမအတန်းက ဘယ်တော့လဲ။') },
+      { who: 'Lon', icon: '🏫', text: L('나는 월요일과 수요일이야. 너는 학과가 다르니까 네 시간표를 확인해 봐!', 'Mine are Monday and Wednesday. You’re in another department, so check your own timetable!', 'Mình học thứ Hai và thứ Tư. Bạn khác khoa nên hãy xem lịch của bạn nhé!', 'Meniki dushanba va chorshanba. Sening boʻliming boshqa, oʻz jadvalingni koʻr!', 'ငါက တနင်္လာနဲ့ ဗုဒ္ဓဟူး။ မင်းက ဌာနကွဲလို့ ကိုယ့်အချိန်ဇယား စစ်ပါ!') },
+      { who: 'Harry', icon: '📞', text: L('좋아! 학과사무실에 전화해서 내 시간표를 확인할게!', 'Okay! I’ll call my department office and check my class schedule!', 'Được rồi! Mình sẽ gọi cho văn phòng khoa để hỏi thời khóa biểu của mình!', 'Yaxshi! Kafedra idorasiga qoʻngʻiroq qilib, dars jadvalimni aniqlayman!', 'ကောင်းပြီ! ဌာနရုံးကို ဖုန်းဆက်ပြီး ငါ့အတန်းချိန်ဇယားကို မေးမယ်။') }
+    ],
+    info: [
+      { text: L('신입생 OT: 영어트랙 2027년 2월 22일, 한국어트랙 2월 23일, 모두 오전 10시 공학관 콘서트홀. 개강일: 2027년 3월 2일(화).', 'New student orientation: English track Feb 22, 2027, Korean track Feb 23, both at 10 a.m. in the Engineering Hall Concert Hall. Classes begin: March 2, 2027 (Tue).', 'Định hướng tân sinh viên: hệ tiếng Anh 22/2/2027, hệ tiếng Hàn 23/2, đều lúc 10 giờ sáng tại Hội trường hòa nhạc tòa Kỹ thuật. Khai giảng: 2/3/2027 (thứ Ba).', 'Yangi talabalar yigʻilishi: ingliz treki 2027-yil 22-fevral, koreys treki 23-fevral, ikkalasi soat 10:00 da Muhandislik binosi konsert zalida. Darslar: 2027-yil 2-mart (seshanba).', 'ကျောင်းသားသစ် မိတ်ဆက်ပွဲ: အင်္ဂလိပ်လမ်းကြောင်း ၂၀၂၇ ဖေဖော်ဝါရီ ၂၂၊ ကိုရီးယားလမ်းကြောင်း ဖေဖော်ဝါရီ ၂၃၊ နှစ်ခုလုံး နံနက် ၁၀ နာရီ အင်ဂျင်နီယာဆောင် ဖျော်ဖြေရေးခန်းမ။ ကျောင်းဖွင့်ရက်: ၂၀၂၇ မတ် ၂ (အင်္ဂါ)။') },
+      { link: 'https://www.seojeong.ac.kr/main/department/humanities-department.do', text: L('학과 연락처와 교육과정은 학교 홈페이지 학과 소개에서도 볼 수 있어요.', 'You can also find department contacts and curricula on the school website.', 'Bạn cũng có thể xem liên hệ khoa và chương trình học trên trang web của trường.', 'Kafedra aloqalari va oʻquv dasturini universitet saytida ham koʻrishingiz mumkin.', 'ဌာန ဆက်သွယ်ရန်နှင့် သင်ရိုးကို ကျောင်းဝက်ဘ်ဆိုက်တွင်လည်း ကြည့်နိုင်သည်။') },
+      { text: L('아래에서 학과를 골라 연락처를 확인하세요.', 'Choose your department below and check its contact.', 'Chọn khoa bên dưới để xem liên hệ.', 'Quyida boʻlimni tanlab, aloqa maʼlumotini koʻring.', 'အောက်တွင် ဌာနရွေး၍ ဆက်သွယ်ရန် ကြည့်ပါ။') },
+      { text: L('OT 일정과 개강일은 「일정」 메뉴에서 확인하세요.', 'See orientation and start dates in the Schedule menu.', 'Xem lịch định hướng và khai giảng ở mục Lịch.', 'Yigʻilish va oʻqish sanalarini «Jadval»dan koʻring.', 'မိတ်ဆက်ပွဲနှင့် ကျောင်းဖွင့်ရက်ကို အချိန်ဇယားတွင် ကြည့်ပါ။') },
+      { text: L('OT 날짜·개강일·내 시간표·수강신청 방법은 학과사무실에 묻거나 학과의 공식 안내로 확인하세요.', 'Ask your department office or check its official notices for orientation, start date, your timetable and registration.', 'Xem thời khóa biểu, phòng học, đăng ký môn qua thông báo chính thức của khoa.', 'Jadval, xona va yozilishni boʻlimning rasmiy eʼlonidan biling.', 'အချိန်ဇယား၊ စာသင်ခန်း၊ စာရင်းသွင်းနည်းကို ဌာန၏ တရားဝင်ကြေညာချက်တွင် စစ်ပါ။') }
+    ],
+    showContacts: true,
+    practice: {
+      intro: [
+        { r: 'me', ko: '안녕하세요. 저는 이번 학기 서정대학교 신입생입니다. {dept}에 합격했습니다.', tr: L('', 'Hello. I am a new student this semester. I was admitted to {dept}.', 'Xin chào. Em là tân sinh viên học kỳ này. Em đỗ vào {dept}.', 'Assalomu alaykum. Men shu semestrning yangi talabasiman. {dept}ga qabul qilindim.', 'မင်္ဂလာပါ။ ဒီနှစ်ဝက် ကျောင်းသားသစ်ပါ။ {dept} ဝင်ခွင့်ရပါတယ်။') },
+        { r: 'staff', ko: '네, 안녕하세요. 무엇을 도와드릴까요?', tr: L('', 'Hello. How can I help you?', 'Chào em. Tôi giúp gì được?', 'Salom. Qanday yordam beray?', 'မင်္ဂလာပါ။ ဘာကူညီရမလဲ။') }
+      ],
+      cards: [
+        { label: L('OT', 'Orientation', 'Định hướng', 'Tanishuv yigʻilishi', 'မိတ်ဆက်ပွဲ'), lines: [
+          { r: 'me', ko: '신입생 오리엔테이션은 언제 하나요?', tr: L('', 'When is the new student orientation?', 'Buổi định hướng tân sinh viên diễn ra khi nào?', 'Yangi talabalar yigʻilishi qachon?', 'ကျောင်းသားသစ် မိတ်ဆက်ပွဲ ဘယ်တော့လဲ။') },
+          { r: 'staff', ko: '○월 ○일 ○시에 합니다. 장소는 ○○○호입니다.', tr: L('', 'It is on (date) at (time), in room (number).', 'Vào ngày …, lúc … giờ, tại phòng …', '…-sana soat …da, …-xonada.', '… ရက် … နာရီ၊ အခန်း … မှာပါ။') } ] },
+        { label: L('개강일', 'Start date', 'Khai giảng', 'Oʻqish boshlanishi', 'ကျောင်းဖွင့်ရက်'), lines: [
+          { r: 'me', ko: '개강일은 언제인가요?', tr: L('', 'When do classes begin?', 'Khi nào khai giảng ạ?', 'Oʻqish qachon boshlanadi?', 'ကျောင်း ဘယ်တော့ဖွင့်လဲ။') },
+          { r: 'staff', ko: '○월 ○일에 개강합니다.', tr: L('', 'Classes begin on (date).', 'Khai giảng vào ngày …', 'Oʻqish …-sanada boshlanadi.', '… ရက်မှာ ဖွင့်ပါမယ်။') } ] },
+        { label: L('첫 수업', 'First class', 'Buổi học đầu', 'Birinchi dars', 'ပထမအတန်း'), lines: [
+          { r: 'me', ko: '첫 수업은 무슨 요일 몇 시인가요? 강의실은 어디인가요?', tr: L('', 'What day and time is the first class? Where is the room?', 'Buổi học đầu là thứ mấy, mấy giờ? Phòng học ở đâu?', 'Birinchi dars qaysi kuni, soat nechada? Xona qayerda?', 'ပထမအတန်း ဘာနေ့ ဘယ်နာရီလဲ။ အခန်း ဘယ်မှာလဲ။') },
+          { r: 'staff', ko: '○요일 ○시이고, ○○○호입니다.', tr: L('', 'It is (day) at (time), room (number).', 'Thứ …, lúc … giờ, phòng …', '… kuni soat …da, …-xona.', '… နေ့ … နာရီ၊ အခန်း …။') } ] },
+        { label: L('수강신청', 'Registration', 'Đăng ký môn', 'Fanlarga yozilish', 'စာရင်းသွင်း'), lines: [
+          { r: 'me', ko: '수강신청은 제가 직접 해야 하나요?', tr: L('', 'Do I need to register for courses myself?', 'Em có phải tự đăng ký môn không?', 'Fanlarga oʻzim yozilishim kerakmi?', 'ဘာသာရပ် ကိုယ်တိုင် စာရင်းသွင်းရမလား။') },
+          { r: 'staff', ko: '학과 안내를 확인해 드릴게요. 잠시만 기다려 주세요.', tr: L('', 'Let me check the department guide. Please wait.', 'Để tôi kiểm tra hướng dẫn của khoa. Em chờ chút.', 'Boʻlim yoʻriqnomasini tekshiraman. Biroz kuting.', 'ဌာနလမ်းညွှန် စစ်ပေးမယ်။ ခဏစောင့်ပါ။') } ] }
+      ],
+      outro: [
+        { r: 'me', ko: '감사합니다. 다시 한번 천천히 말씀해 주시겠어요?', tr: L('', 'Thank you. Could you say that again slowly?', 'Cảm ơn. Thầy/cô nói lại chậm được không ạ?', 'Rahmat. Yana bir marta sekin aytasizmi?', 'ကျေးဇူးပါ။ ဖြည်းဖြည်း ထပ်ပြောပေးပါ။') }
+      ]
+    },
+    quiz: [
+      { scene: 7, q: L('해리 씨는 자기 시간표를 어떻게 확인하기로 했나요?', 'How did Harry decide to check his own class schedule?', 'Harry quyết định kiểm tra thời khóa biểu của mình bằng cách nào?', 'Harry oʻz dars jadvalini qanday aniqlashga qaror qildi?', 'Harry သူ့အတန်းချိန်ဇယားကို ဘယ်လို စစ်မယ်လို့ ဆုံးဖြတ်သလဲ။'),
+        options: [L('친구 수업에 같이 간다', 'Go to a friend’s class', 'Đi học cùng lớp của bạn', 'Doʻstning darsiga boraman', 'သူငယ်ချင်းအတန်း လိုက်တက်'), L('학과사무실에 전화해서 확인한다', 'Call the department office and ask', 'Gọi cho văn phòng khoa để hỏi', 'Kafedra idorasiga qoʻngʻiroq qilib soʻraydi', 'ဌာနရုံးကို ဖုန်းဆက်ပြီး မေး'), L('개강까지 기다린다', 'Wait until classes begin', 'Chờ đến ngày khai giảng', 'Oʻqishgacha kutaman', 'ကျောင်းဖွင့်သည်အထိ စောင့်')], answer: 1,
+        why: L('시간표·OT 날짜·개강일은 학과마다 달라서 내 학과사무실에 확인합니다.', 'Schedules and dates differ by department, so ask your own department office.', 'Lịch học và các ngày khác nhau tùy khoa nên hãy hỏi văn phòng khoa của mình.', 'Jadval va sanalar kafedraga qarab farq qiladi, oʻz kafedrangizdan soʻrang.', 'အချိန်ဇယားနှင့် ရက်များ ဌာနအလိုက် ကွဲသဖြင့် ကိုယ့်ဌာနရုံးကို မေးပါ။') },
+      { scene: 2, q: L('론 씨는 학과 연락처를 어디에서 찾았나요?', 'Where did Lon find the department contact?', 'Lon tìm liên hệ của khoa ở đâu?', 'Lon boʻlim raqamini qayerdan topdi?', 'Lon ဌာနဖုန်းကို ဘယ်မှာ ရှာခဲ့လဲ။'),
+        options: [L('학교 홈페이지', 'The school website', 'Trang web của trường', 'Universitet saytidan', 'ကျောင်းဝက်ဘ်ဆိုက်'), L('편의점', 'A convenience store', 'Cửa hàng tiện lợi', 'Doʻkondan', 'စတိုးဆိုင်'), L('버스 정류장', 'A bus stop', 'Trạm xe buýt', 'Bekatdan', 'ဘတ်စ်ကားဂိတ်')], answer: 0,
+        why: L('학교 홈페이지에서 학과 연락처를 확인할 수 있습니다.', 'The school website lists department contacts.', 'Trang web trường có liên hệ các khoa.', 'Saytda boʻlim raqamlari bor.', 'ဝက်ဘ်ဆိုက်တွင် ဌာနဖုန်း ရှိသည်။') },
+      { scene: 6, q: L('론 씨의 수업 요일을 들은 해리 씨는 어떻게 해야 할까요?', 'After hearing Lon’s class days, what should Harry do?', 'Nghe lịch học của Lon, Harry nên làm gì?', 'Lon kunlarini eshitgan Harry nima qilishi kerak?', 'Lon ၏ အတန်းရက် ကြားပြီး Harry ဘာလုပ်သင့်လဲ။'),
+        options: [L('같은 요일에 학교에 간다', 'Go on the same days', 'Đi học cùng ngày', 'Shu kunlari boradi', 'တူညီသောရက် ကျောင်းသွား'), L('본인의 시간표를 확인한다', 'Check his own timetable', 'Xem thời khóa biểu của mình', 'Oʻz jadvalini tekshiradi', 'ကိုယ့်အချိန်ဇယား စစ်'), L('수업에 가지 않는다', 'Skip class', 'Không đi học', 'Darsga bormaydi', 'အတန်းမတက်')], answer: 1,
+        why: L('다른 학생의 시간표는 나의 시간표가 아닙니다.', 'Another student’s timetable is not yours.', 'Lịch của bạn khác không phải lịch của mình.', 'Boshqaning jadvali sizniki emas.', 'သူများ၏ ဇယားသည် သင့်ဇယား မဟုတ်ပါ။') },
+      { scene: 7, q: L('개강일은 3월 2일(화)이에요. 내 첫 수업 날짜는 어떻게 알 수 있나요?', 'Classes begin on March 2 (Tue). How can you find out the date of your first class?', 'Khai giảng ngày 2/3 (thứ Ba). Làm sao biết ngày học đầu tiên của mình?', 'Darslar 2-mart (seshanba) boshlanadi. Birinchi darsingiz sanasini qanday bilasiz?', 'ကျောင်းဖွင့်ရက်က မတ် ၂ (အင်္ဂါ) ဖြစ်သည်။ ကိုယ့်ပထမအတန်းရက်ကို ဘယ်လို သိနိုင်သလဲ။'),
+        options: [L('모두 3월 2일에 첫 수업이 있다', 'Everyone has their first class on March 2', 'Ai cũng có buổi học đầu vào ngày 2/3', 'Hammaning birinchi darsi 2-martda', 'လူတိုင်း မတ် ၂ ရက်တွင် ပထမအတန်း ရှိသည်'), L('내 시간표나 학과사무실에서 확인한다', 'Check my timetable or ask my department office', 'Xem thời khóa biểu hoặc hỏi văn phòng khoa', 'Oʻz jadvalimni koʻraman yoki kafedra idorasidan soʻrayman', 'ကိုယ့်အချိန်ဇယား ကြည့် သို့မဟုတ် ဌာနရုံးကို မေး'), L('친구와 같은 날 간다', 'Go on the same day as a friend', 'Đi cùng ngày với bạn', 'Doʻstim bilan bir kunda boraman', 'သူငယ်ချင်းနှင့် တစ်နေ့တည်း သွား')], answer: 1,
+        why: L('개강일은 학기가 시작되는 날이고, 내 첫 수업 날짜는 학과와 시간표마다 달라요. 해리 씨처럼 내 시간표나 학과사무실에서 확인하세요.', 'March 2 is when the semester starts, but your first class depends on your department and timetable. Like Harry, check your timetable or ask your department office.', 'Ngày 2/3 là ngày bắt đầu học kỳ, còn ngày học đầu tiên tùy khoa và thời khóa biểu. Hãy giống Harry, xem thời khóa biểu hoặc hỏi văn phòng khoa.', '2-mart semestr boshlanadigan kun, birinchi darsingiz esa kafedra va jadvalga bogʻliq. Harry kabi jadvalingizni koʻring yoki kafedradan soʻrang.', 'မတ် ၂ ရက်သည် နှစ်ဝက်စသောရက်ဖြစ်ပြီး ပထမအတန်းရက်က ဌာနနှင့် အချိန်ဇယားအလိုက် ကွဲသည်။ Harry ကဲ့သို့ အချိန်ဇယား ကြည့်ပါ သို့မဟုတ် ဌာနရုံးကို မေးပါ။') }
+    ]
+  });
+})(VCL.L);
