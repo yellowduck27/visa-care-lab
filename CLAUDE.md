@@ -42,6 +42,8 @@
 - 데이터 구조를 바꾸면 `core/store.js` 의 KEY 버전과 이전 데이터 처리를 함께 검토한다. data/*.js 수정은 이미 저장된 브라우저에는 반영되지 않는다(관리자 > 백업 > 초기화).
 
 ## 배포 (GitHub Pages)
-- 저장소 yellowduck27/visa-care-lab, main 브랜치 루트 = 홈페이지. 고친 파일만 commit → push 하면 1~2분 뒤 반영.
+- 저장소 yellowduck27/visa-care-lab, main 브랜치 루트 = 홈페이지. 1~2분 뒤 반영.
+- 기본: Claude 에게 "github-upload 올려줘" → USB github-upload 폴더와 저장소를 비교해 바뀐 파일만 main 에 commit → push.
+- 예비(PC방 등): 상위 폴더 make-upload.ps1 → github-upload 폴더 → 저장소 페이지 'Add file > Upload files' 에 바뀐 파일만 같은 폴더 경로로 올림.
 - github.io 에서는 기본 서버판(config.js 의 cloud), ?demo=1 이면 시연판.
 - 올리지 않는 것은 .gitignore (HANDOFF.md, 시험 계정, 캡처, preview/).

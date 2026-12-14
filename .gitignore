@@ -1,0 +1,11 @@
+# 개인 작업 메모·시험 계정·백업은 올리지 않음
+HANDOFF.md
+config/test-accounts*.md
+*.bak
+*.bak_*
+*.zip
+_shot.html
+docs/screens/
+preview/
+Thumbs.db
+desktop.ini

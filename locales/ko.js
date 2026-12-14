@@ -21,7 +21,7 @@ VCL.locales.ko = {
   tempVideo:'임시 영상 (애니메이션 제작 전)', watched:'영상 시청 완료', watchAll:'모든 장면을 끝까지 보면 완료됩니다.',
   dept:'학과', chooseDept:'학과를 선택하세요', phone:'전화', office:'사무실', updated:'최종 수정', sample:'바뀔 수 있어요 · 학교 홈페이지에서 최신 정보를 확인하세요', openLink:'바로가기', checked:'확인했어요',
   track:'나의 상황', trackDom:'한국에서 입학', trackAbroad:'해외에서 입학', chooseTrack:'먼저 나의 상황을 선택하세요',
-  phoneTitle:'한국어 전화 연습', pick:'물어볼 질문을 고르세요', me:'나', staff:'학과사무실 (예상 답변)', askTitle:'한국어로 길 묻기 연습', askOther:'상대방 (예상 답변)', listen:'듣기', slow:'천천히', practiced:'연습 완료', memo:'통화 후 메모', memoHint:'안내받은 날짜, 장소 등', toTask:'할 일에 추가', noVoice:'이 기기에는 해당 음성이 없습니다.', otherWays:'전화가 어려우면 학과 이메일 또는 방문으로 문의하세요.',
+  phoneTitle:'한국어 전화 연습', pick:'물어볼 질문을 고르세요', me:'나', staff:'학과사무실 (예상 답변)', askTitle:'한국어로 길 묻기 연습', askOther:'상대방 (예상 답변)', listen:'듣기', slow:'천천히', practiced:'연습 완료', memo:'통화 후 메모', memoHint:'안내받은 날짜, 장소 등', toTask:'할 일에 추가', noVoice:'이 기기에는 한국어 음성이 없어요. 한국어 문장을 보면서 천천히 소리 내어 읽어 보세요.', officeStaff:'학교 담당 부서 (예상 답변)', officeWays:'신입생은 입학본부(031-860-5298), 재학생은 학생성공처(031-860-5295)에 전화하거나 방문해서 물어보세요.', otherWays:'전화가 어려우면 학과 이메일 또는 방문으로 문의하세요.',
   question:'문제 {n} / {total}', correct:'정답입니다!', wrong:'다시 생각해 봐요.', review:'장면 다시 보기', score:'점수 {s} / {total}', passed:'통과했어요!', failed:'조금 더 연습해요. 다시 도전할 수 있어요.', retry:'다시 풀기', submit:'결과 보기',
   comments:'댓글', write:'댓글 쓰기', reply:'답글', report:'신고', reported:'신고했습니다.', official:'학교 공식 답변', noPii:'이름, 전화번호 같은 개인정보는 쓰지 마세요.', rHelp:'도움돼요', rHappy:'기뻐요', rSad:'슬퍼요', rAngry:'화나요', rCurious:'궁금해요', hidden:'숨긴 댓글입니다.',
   academic:'학사', department:'학과', scholarship:'장학금', program:'프로그램', list:'목록', calendar:'달력', deadline:'마감',

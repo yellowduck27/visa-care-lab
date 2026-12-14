@@ -89,7 +89,8 @@
     function practiceStep() {
       var P = lesson.practice, ask = P.kind === 'ask' /* 길 묻기 연습(레벨 2, id l3) */, picked = new Set(P.cards.length ? [0] : []);
       var script = h('div', { class: 'script' });
-      var say = function (text, rate) { if (ui.speak(text, 'ko-KR', rate) === false) ui.toast(t('noVoice')); };
+      // 한국어 음성이 없는 기기: 안내 토스트(문장을 보고 따라 읽기). 재생 오류도 같은 안내 (2026-12-14)
+      var say = function (text, rate) { var u = ui.speak(text, 'ko-KR', rate); if (u === false) return ui.toast(t('noVoice')); if (u) u.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled') ui.toast(t('noVoice')); }; };
       var draw = function () {
         var d = dept();
         var lines = P.intro.slice();
@@ -99,7 +100,7 @@
         lines.forEach(function (line) {
           var ko = line.ko.split('{dept}').join(d ? d.name.ko : '○○과');
           var tr = VCL.lang() === 'ko' ? '' : tx(line.tr).split('{dept}').join(d ? tx(d.name) : '(…)');
-          script.appendChild(h('div', { class: 'line ' + line.r }, h('small', null, line.r === 'me' ? t('me') : t(ask ? 'askOther' : 'staff')),
+          script.appendChild(h('div', { class: 'line ' + line.r }, h('small', null, line.r === 'me' ? t('me') : t(ask ? 'askOther' : P.who === 'office' ? 'officeStaff' : 'staff')),
             h('p', { class: 'ko', lang: 'ko' }, ko), tr ? h('p', { class: 'muted' }, tr) : null,
             h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: function () { say(ko, 1); } }, '🔊 ' + t('listen')), h('button', { class: 'btn small', onclick: function () { say(ko, 0.65); } }, '🐢 ' + t('slow')))));
         });
@@ -114,7 +115,7 @@
           var b = h('button', { class: 'pill', 'aria-pressed': String(picked.has(n)), onclick: function () { picked.has(n) ? picked.delete(n) : picked.add(n); b.setAttribute('aria-pressed', String(picked.has(n))); draw(); } }, tx(c.label));
           return b;
         })),
-        script, ask ? null : h('p', { class: 'muted' }, '💡 ' + t('otherWays')),
+        script, ask ? null : h('p', { class: 'muted' }, '💡 ' + t(P.who === 'office' ? 'officeWays' : 'otherWays')),
         h('h3', null, '📝 ' + t('memo')),
         h('div', { class: 'row' }, memo, date, h('button', { class: 'btn', onclick: function () { if (!memo.value.trim()) return memo.focus(); VCL.tasks.add(u, memo.value.trim(), date.value); memo.value = ''; ui.toast(t('saved')); } }, t('toTask'))),
         h('div', { class: 'row end' }, h('button', { class: 'btn primary', onclick: function () { mark('practice'); go('quiz'); } }, '✓ ' + t('practiced') + ' →')));
