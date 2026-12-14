@@ -90,7 +90,17 @@
       var P = lesson.practice, ask = P.kind === 'ask' /* 길 묻기 연습(레벨 2, id l3) */, picked = new Set(P.cards.length ? [0] : []);
       var script = h('div', { class: 'script' });
       // 한국어 음성이 없는 기기: 안내 토스트(문장을 보고 따라 읽기). 재생 오류도 같은 안내 (2026-12-14)
-      var say = function (text, rate) { var u = ui.speak(text, 'ko-KR', rate); if (u === false) return ui.toast(t('noVoice')); if (u) u.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled') ui.toast(t('noVoice')); }; };
+      var tts = function (text, rate) { var u = ui.speak(text, 'ko-KR', rate); if (u === false) return ui.toast(t('noVoice')); if (u) u.onerror = function (e) { if (e.error !== 'interrupted' && e.error !== 'canceled') ui.toast(t('noVoice')); }; };
+      // 녹음 음성(media/voice, 목록 data/voice.js)이 있으면 먼저 재생. 기기에 한국어 음성이 없어도 들림 (2026-12-14 미얀마 평가자 피드백)
+      var audio = null;
+      var stop = function () { if (audio) audio.pause(); if (window.speechSynthesis) speechSynthesis.cancel(); };
+      var say = function (text, rate) {
+        stop();
+        var url = ui.voiceUrl(text);
+        if (!url) return tts(text, rate);
+        audio = new Audio(url); audio.playbackRate = rate; audio.preservesPitch = true;
+        audio.play().catch(function () { tts(text, rate); });
+      };
       var draw = function () {
         var d = dept();
         var lines = P.intro.slice();
@@ -107,7 +117,7 @@
       };
       var memo = h('input', { maxlength: 100, placeholder: t('memoHint'), 'aria-label': t('memo') });
       var date = h('input', { type: 'date', 'aria-label': t('due') });
-      VCL.onLeave(function () { if (window.speechSynthesis) speechSynthesis.cancel(); });
+      VCL.onLeave(stop);
       var el = h('div', null, h('h2', null, '🗣️ ' + t(ask ? 'askTitle' : 'phoneTitle')),
         lesson.showContacts ? deptSelect(draw) : null,
         h('p', null, t('pick')),

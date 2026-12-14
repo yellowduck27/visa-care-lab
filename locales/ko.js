@@ -4,7 +4,7 @@ VCL.locales.ko = {
   platform:'외국인 유학생 통합 플랫폼', unverified:'번역 검수 전',
   home:'홈', learn:'학습', schedule:'일정', tasks:'할 일', notices:'공지', profile:'내 정보', logout:'로그아웃', language:'언어',
   next:'다음', prev:'이전', start:'학습 시작', cont:'이어 하기', done:'완료', back:'돌아가기', save:'저장', cancel:'취소', add:'추가', remove:'삭제', close:'닫기', skip:'나중에', again:'다시 보기', all:'전체',
-  login:'로그인', signup:'회원가입', userId:'아이디', password:'비밀번호', password2:'비밀번호 확인', email:'이메일', reset:'비밀번호 찾기', newPassword:'새 비밀번호',
+  login:'로그인', signup:'회원가입', userId:'아이디', password:'비밀번호', password2:'비밀번호 확인', email:'이메일', reset:'비밀번호 찾기', newPassword:'새 비밀번호', showPw:'비밀번호 보기', hidePw:'비밀번호 숨기기',
   idRule:'영문·숫자 4~20자', pwRule:'8자 이상, 영문과 숫자 포함', agree:'개인정보 처리 안내를 확인했습니다', privacy:'개인정보 안내',
   verify:'이메일 인증', verifyDesc:'{email} 로 보낸 6자리 번호를 입력하세요.', code:'인증번호', confirm:'확인', resend:'다시 보내기', demoMail:'시연 모드: 메일을 보내지 않습니다. 인증번호',
   errLogin:'아이디 또는 비밀번호를 확인하세요.', errLock:'잠시 후 다시 시도하세요.', errId:'아이디 형식을 확인하세요.', errPw:'비밀번호 규칙을 확인하세요.', errPw2:'비밀번호가 서로 다릅니다.', errEmail:'이메일을 확인하세요.', errTaken:'사용할 수 없는 아이디 또는 이메일입니다.', errAgree:'안내 확인에 체크하세요.', errCode:'인증번호가 틀리거나 만료되었습니다.', errNoUser:'일치하는 계정이 없습니다.',

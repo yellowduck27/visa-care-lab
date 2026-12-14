@@ -179,7 +179,7 @@
     var id = ui.field(t('userId'), { autocomplete: 'username', maxlength: 20, required: true }, t('idRule'));
     var m = email(), p = password(t('password'), 'new-password', t('pwRule')), p2 = password(t('password2'), 'new-password');
     var agree = h('input', { type: 'checkbox' });
-    return page(t('signup'), form([id, m, p, p2, h('details', null, h('summary', null, t('privacy')), h('p', null, t('cloudPrivacy') + ' ' + t('cloudTeacher'))),h('label', { class: 'check' }, agree, h('span', null, t('agree')))], t('signup'), async function () {
+    return page(t('signup'), form([id, m, p, p2, h('details', { open: true }, h('summary', null, t('privacy')), h('p', null, t('cloudPrivacy') + ' ' + t('cloudTeacher'))),h('label', { class: 'check' }, agree, h('span', null, t('agree')))], t('signup'), async function () {
       var name = id.input.value.trim();
       if (!/^[A-Za-z0-9]{4,20}$/.test(name)) return t('errId');
       if (!VCL.auth.strong(p.input.value)) return t('errPw');

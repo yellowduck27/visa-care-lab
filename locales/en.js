@@ -4,7 +4,7 @@ VCL.locales.en = {
   platform:'International Student Platform', unverified:'Translation not yet reviewed',
   home:'Home', learn:'Learn', schedule:'Schedule', tasks:'Tasks', notices:'Notices', profile:'Profile', logout:'Log out', language:'Language',
   next:'Next', prev:'Back', start:'Start', cont:'Continue', done:'Done', back:'Back', save:'Save', cancel:'Cancel', add:'Add', remove:'Delete', close:'Close', skip:'Later', again:'Watch again', all:'All',
-  login:'Log in', signup:'Sign up', userId:'ID', password:'Password', password2:'Confirm password', email:'Email', reset:'Forgot password', newPassword:'New password',
+  login:'Log in', signup:'Sign up', userId:'ID', password:'Password', password2:'Confirm password', email:'Email', reset:'Forgot password', newPassword:'New password', showPw:'Show password', hidePw:'Hide password',
   idRule:'4–20 letters or numbers', pwRule:'8+ characters with letters and numbers', agree:'I have read the privacy notice', privacy:'Privacy notice',
   verify:'Verify email', verifyDesc:'Enter the 6-digit code sent to {email}.', code:'Code', confirm:'Confirm', resend:'Send again', demoMail:'Demo mode: no email is sent. Your code',
   errLogin:'Check your ID or password.', errLock:'Please try again later.', errId:'Check the ID format.', errPw:'Check the password rule.', errPw2:'Passwords do not match.', errEmail:'Check your email.', errTaken:'This ID or email cannot be used.', errAgree:'Please check the notice box.', errCode:'Wrong or expired code.', errNoUser:'No matching account.',

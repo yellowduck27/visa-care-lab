@@ -4,7 +4,7 @@ VCL.locales.uz = {
   platform:'Xorijlik talabalar platformasi', unverified:'Tarjima hali tekshirilmagan',
   home:'Bosh sahifa', learn:'Oʻrganish', schedule:'Jadval', tasks:'Vazifalar', notices:'Eʼlonlar', profile:'Profil', logout:'Chiqish', language:'Til',
   next:'Keyingi', prev:'Oldingi', start:'Boshlash', cont:'Davom etish', done:'Tayyor', back:'Orqaga', save:'Saqlash', cancel:'Bekor qilish', add:'Qoʻshish', remove:'Oʻchirish', close:'Yopish', skip:'Keyinroq', again:'Qayta koʻrish', all:'Hammasi',
-  login:'Kirish', signup:'Roʻyxatdan oʻtish', userId:'Login', password:'Parol', password2:'Parolni takrorlang', email:'Email', reset:'Parolni unutdim', newPassword:'Yangi parol',
+  login:'Kirish', signup:'Roʻyxatdan oʻtish', userId:'Login', password:'Parol', password2:'Parolni takrorlang', email:'Email', reset:'Parolni unutdim', newPassword:'Yangi parol', showPw:'Parolni koʻrsatish', hidePw:'Parolni yashirish',
   idRule:'4–20 ta harf yoki raqam', pwRule:'Kamida 8 ta belgi, harf va raqam', agree:'Shaxsiy maʼlumotlar haqida oʻqidim', privacy:'Shaxsiy maʼlumotlar',
   verify:'Emailni tasdiqlash', verifyDesc:'{email} manziliga yuborilgan 6 xonali kodni kiriting.', code:'Kod', confirm:'Tasdiqlash', resend:'Qayta yuborish', demoMail:'Demo rejim: xat yuborilmaydi. Kodingiz',
   errLogin:'Login yoki parolni tekshiring.', errLock:'Birozdan soʻng urinib koʻring.', errId:'Login shaklini tekshiring.', errPw:'Parol qoidasini tekshiring.', errPw2:'Parollar mos emas.', errEmail:'Emailni tekshiring.', errTaken:'Bu login yoki emaildan foydalanib boʻlmaydi.', errAgree:'Belgilash katagini bosing.', errCode:'Kod xato yoki muddati oʻtgan.', errNoUser:'Mos hisob topilmadi.',

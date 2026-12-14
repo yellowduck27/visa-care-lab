@@ -4,7 +4,7 @@ VCL.locales.vi = {
   platform:'Nền tảng cho du học sinh', unverified:'Bản dịch chưa được kiểm duyệt',
   home:'Trang chủ', learn:'Học', schedule:'Lịch', tasks:'Việc cần làm', notices:'Thông báo', profile:'Của tôi', logout:'Đăng xuất', language:'Ngôn ngữ',
   next:'Tiếp', prev:'Trước', start:'Bắt đầu học', cont:'Học tiếp', done:'Xong', back:'Quay lại', save:'Lưu', cancel:'Hủy', add:'Thêm', remove:'Xóa', close:'Đóng', skip:'Để sau', again:'Xem lại', all:'Tất cả',
-  login:'Đăng nhập', signup:'Đăng ký', userId:'Tài khoản', password:'Mật khẩu', password2:'Nhập lại mật khẩu', email:'Email', reset:'Quên mật khẩu', newPassword:'Mật khẩu mới',
+  login:'Đăng nhập', signup:'Đăng ký', userId:'Tài khoản', password:'Mật khẩu', password2:'Nhập lại mật khẩu', email:'Email', reset:'Quên mật khẩu', newPassword:'Mật khẩu mới', showPw:'Hiện mật khẩu', hidePw:'Ẩn mật khẩu',
   idRule:'4–20 chữ cái hoặc số', pwRule:'Từ 8 ký tự, gồm chữ và số', agree:'Tôi đã đọc thông báo về dữ liệu cá nhân', privacy:'Thông tin cá nhân',
   verify:'Xác minh email', verifyDesc:'Nhập mã 6 số đã gửi đến {email}.', code:'Mã xác minh', confirm:'Xác nhận', resend:'Gửi lại', demoMail:'Chế độ demo: không gửi email. Mã của bạn',
   errLogin:'Kiểm tra tài khoản hoặc mật khẩu.', errLock:'Vui lòng thử lại sau.', errId:'Tài khoản chưa đúng dạng.', errPw:'Mật khẩu chưa đúng quy tắc.', errPw2:'Mật khẩu không khớp.', errEmail:'Kiểm tra email.', errTaken:'Không thể dùng tài khoản hoặc email này.', errAgree:'Hãy đánh dấu ô đã đọc.', errCode:'Mã sai hoặc hết hạn.', errNoUser:'Không tìm thấy tài khoản.',

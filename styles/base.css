@@ -20,6 +20,12 @@ input[type=checkbox] { width: 22px; height: 22px; min-height: 0; accent-color: v
 textarea { width: 100%; }
 .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; text-align: left; }
 .field > span { font-weight: 600; font-size: .9rem; }
+.field > .pw-box { position: relative; display: block; font-weight: 400; font-size: 1rem; }
+.pw-box input { width: 100%; padding-right: 46px; box-sizing: border-box; }
+.pw-eye { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 42px; height: 40px; border: 0; background: none; cursor: pointer; color: var(--muted, #667); display: grid; place-items: center; }
+.pw-eye svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pw-eye[aria-pressed="true"] { color: var(--blue); }
+.pw-box input::-ms-reveal, .pw-box input::-ms-clear { display: none; }
 .check { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 18px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s, transform .1s; }

@@ -65,7 +65,7 @@
     var agree = h('input', { type: 'checkbox' });
     return card(t('signup'), [[id, email, pw, pw2,
       h('label', { class: 'check' }, agree, h('span', null, t('agree'))),
-      h('details', null, h('summary', null, t('privacy')), h('p', { class: 'muted' }, t('privacyText')))],
+      h('details', { open: true }, h('summary', null, t('privacy')), h('p', { class: 'muted' }, t('privacyText')))],
       h('button', { class: 'btn primary block' }, t('next')),
       h('a', { href: '#/login' }, t('back'))
     ], async function () {

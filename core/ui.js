@@ -18,6 +18,15 @@
     if (Array.isArray(c)) return c.forEach(function (x) { add(el, x); });
     el.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
   }
+  // 눈 아이콘(보임) / 눈에 빗금(숨김). SVG 는 createElementNS 로 만든다
+  function eyeIcon(shown) {
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+    var d = ['M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'];
+    if (!shown) d.push('M3 3l18 18');
+    d.forEach(function (x) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', x); svg.appendChild(p); });
+    return svg;
+  }
   var timer;
   VCL.h = h;
   VCL.ui = {
@@ -27,8 +36,21 @@
       clearTimeout(timer); timer = setTimeout(function () { t.classList.remove('show'); }, 2600);
     },
     field: function (label, attrs, hint) {
-      var input = h('input', attrs);
-      var wrap = h('label', { class: 'field' }, h('span', null, label), input, hint ? h('small', null, hint) : null);
+      var input = h('input', attrs), box = input;
+      // 비밀번호 칸: 눈 아이콘으로 보기/숨기기 (2026-12-14 미얀마 평가자 피드백)
+      if (attrs && attrs.type === 'password') {
+        var eye = h('button', { type: 'button', class: 'pw-eye', 'aria-pressed': 'false', 'aria-label': VCL.t('showPw'), title: VCL.t('showPw') }, eyeIcon(false));
+        eye.addEventListener('click', function (e) {
+          e.preventDefault();
+          var show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          eye.setAttribute('aria-pressed', String(show));
+          eye.setAttribute('aria-label', VCL.t(show ? 'hidePw' : 'showPw')); eye.title = eye.getAttribute('aria-label');
+          eye.replaceChild(eyeIcon(show), eye.firstChild);
+        });
+        box = h('span', { class: 'pw-box' }, input, eye);
+      }
+      var wrap = h('label', { class: 'field' }, h('span', null, label), box, hint ? h('small', null, hint) : null);
       wrap.input = input; return wrap;
     },
     select: function (options, value, onchange, label) {
@@ -66,6 +88,13 @@
       var u = new SpeechSynthesisUtterance(text);
       u.lang = lang; u.rate = rate || 1; if (voice) u.voice = voice;
       speechSynthesis.speak(u); return u;
+    },
+    // 녹음 음성 파일 주소. 파일 이름 = 문장의 FNV-1a 해시(16진수 8자리). 목록에 없으면 '' (기기 음성으로 읽음)
+    voiceUrl: function (text) {
+      var x = 0x811c9dc5;
+      for (var i = 0; i < text.length; i++) { x ^= text.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+      var id = ('0000000' + x.toString(16)).slice(-8);
+      return VCL.voices && VCL.voices[id] ? 'media/voice/' + id + '.mp3' : '';
     },
     download: function (name, text) {
       var a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name });
